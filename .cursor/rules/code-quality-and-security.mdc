@@ -1,0 +1,60 @@
+---
+alwaysApply: true
+ruleName: code-quality-and-security
+description: |
+  CRITICAL: Maintain high code quality and security standards throughout the project.
+  Always validate inputs, handle errors properly, and follow security best practices.
+  
+  Security Guidelines:
+  - NEVER hardcode secrets, API keys, or sensitive data in source code
+  - Always use environment variables for configuration (via Supabase MCP or .env)
+  - Validate all user inputs before processing
+  - Use parameterized queries (Supabase handles this automatically)
+  - Never trust client-side data - validate on backend when possible
+  - Use Row Level Security (RLS) policies in Supabase for data access control
+  - Implement proper authentication and authorization checks
+  - Use secure storage for sensitive data (use Supabase Auth)
+  - Sanitize user inputs to prevent XSS attacks
+  - Use HTTPS for all network communications (Supabase enforces this)
+  
+  Error Handling:
+  - Always wrap async operations in try-catch blocks
+  - Provide meaningful error messages to users
+  - Log errors appropriately (use debugPrint in debug mode)
+  - Never expose internal error details to end users
+  - Handle network errors gracefully
+  - Implement retry logic for transient failures
+  - Use Result/Either patterns for error handling when appropriate
+  
+  Code Quality:
+  - Follow Dart null safety best practices
+  - Use type annotations explicitly (avoid `var` when type is unclear)
+  - Avoid deep nesting (max 3-4 levels)
+  - Keep functions small and focused (single responsibility)
+  - Use meaningful names for variables, functions, and classes
+  - Add comments for complex logic, not obvious code
+  - Remove dead code and unused imports
+  - Use `late` keyword carefully and only when necessary
+  
+  Data Validation:
+  - Validate email formats before submission
+  - Validate phone numbers if applicable
+  - Check required fields before form submission
+  - Validate numeric ranges (e.g., quantities, prices)
+  - Sanitize file uploads (check file types and sizes)
+  - Validate date ranges and formats
+  
+  Dependencies:
+  - Keep dependencies up to date (check for security vulnerabilities)
+  - Avoid unnecessary dependencies
+  - Review dependency licenses
+  - Use well-maintained packages from pub.dev
+  
+  When implementing features:
+  1. Validate all inputs
+  2. Handle errors gracefully
+  3. Use secure storage for sensitive data
+  4. Test error scenarios
+  5. Review security implications
+  6. Use Supabase RLS policies for data access control
+---

@@ -1,0 +1,66 @@
+---
+alwaysApply: true
+ruleName: realtime-synchronization
+description: |
+  CRITICAL: Properly implement and maintain real-time features using Supabase Realtime.
+  Always unsubscribe from channels and handle connection errors gracefully.
+  
+  Real-time Architecture:
+  - Use `RealtimeManager` for database change subscriptions
+  - Use `RealtimeChannelManager` for broadcast channels
+  - Initialize real-time in `main.dart` during app startup
+  - Use Supabase Realtime for live data synchronization
+  
+  RealtimeManager Usage:
+  - Subscribe to table changes: `realtimeManager.subscribeToTable()`
+  - Always unsubscribe when done: `realtimeManager.unsubscribe()`
+  - Handle connection errors gracefully
+  - Reconnect automatically on connection loss
+  - Use proper channel names and filters
+  
+  RealtimeChannelManager Usage:
+  - Use for broadcast channels (user-to-user communication)
+  - Subscribe to channels: `channelManager.subscribeToChannel(topic, onBroadcast: callback)`
+  - For chat: Use `subscribeToChannel('user:{userId}', isPrivate: true, onBroadcast: callback)`
+  - Always unsubscribe when done: `channelManager.unsubscribe(topic)`
+  - Handle channel errors gracefully
+  - ChatService uses RealtimeChannelManager for 1:1 chat message delivery
+  
+  Best Practices:
+  1. **Subscription Management**: Always unsubscribe from channels when widgets are disposed
+  2. **Error Handling**: Handle connection errors and reconnection logic
+  3. **Performance**: Don't subscribe to unnecessary tables or channels
+  4. **Security**: Use RLS policies to control real-time access
+  5. **Testing**: Test real-time features with multiple users
+  
+  Subscription Lifecycle:
+  - Subscribe in `initState()` or when data is needed
+  - Unsubscribe in `dispose()` or when data is no longer needed
+  - Handle subscription errors
+  - Re-subscribe on reconnection if needed
+  
+  Real-time Use Cases:
+  - Quote updates (multiple users viewing same quote)
+  - Client updates (real-time client data changes)
+  - Item updates (product catalog changes)
+  - Notification delivery (real-time notifications)
+  - User presence (who's online)
+  - 1:1 Chat messages (ChatService uses RealtimeChannelManager for message delivery)
+  - System broadcasts (system-wide announcements)
+  - Dashboard metrics (real-time dashboard updates)
+  
+  Connection Management:
+  - RealtimeManager handles connection automatically
+  - Reconnects automatically on connection loss
+  - Logs connection status in debug mode
+  - Handles network interruptions gracefully
+  
+  When implementing real-time features:
+  1. Use RealtimeManager for database subscriptions
+  2. Use RealtimeChannelManager for broadcast channels
+  3. Always unsubscribe in dispose()
+  4. Handle errors gracefully
+  5. Test with multiple users
+  6. Verify RLS policies allow real-time access
+  7. Monitor connection status in debug mode
+---

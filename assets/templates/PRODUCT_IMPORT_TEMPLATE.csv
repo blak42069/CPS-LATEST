@@ -1,0 +1,6 @@
+Item Code,Description,Category,Subcategory,Unit Price,Cost Price,Unit of Measure,VAT Rate (%),Supplier,Stock Quantity,Minimum Stock,Notes
+PROD-001,Premium Widget A,Electronics,Gadgets,1250.00,850.00,Each,15,ABC Suppliers,50,10,Best seller - high margin
+PROD-002,Standard Widget B,Electronics,Gadgets,750.00,500.00,Each,15,ABC Suppliers,100,20,Standard product
+PROD-003,Professional Service - Hourly,Services,Consulting,950.00,0.00,Hour,15,N/A,0,0,Hourly consulting rate
+PROD-004,Installation Kit,Hardware,Tools,450.00,280.00,Set,15,XYZ Hardware,25,5,Includes all mounting hardware
+PROD-005,Extended Warranty - 2 Year,Services,Warranty,1200.00,0.00,Each,15,N/A,0,0,Covers parts and labor

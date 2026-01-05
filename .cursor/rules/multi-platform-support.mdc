@@ -1,0 +1,75 @@
+---
+alwaysApply: true
+ruleName: multi-platform-support
+description: |
+  CRITICAL: Ensure all code works across all target platforms (web, desktop Windows, mobile).
+  Test platform-specific code and handle platform differences gracefully.
+  
+  Target Platforms:
+  - **Web**: Chrome, Firefox, Edge, Safari (responsive design)
+  - **Desktop**: Windows 10/11 (primary desktop platform)
+  - **Mobile**: Android, iOS (if applicable)
+  
+  Platform Detection:
+  - Use `PlatformHelper` utility for platform detection
+  - Use `kIsWeb` from `package:flutter/foundation.dart` for web detection
+  - Use `PlatformHelper.isDesktop` for desktop detection
+  - Use `PlatformHelper.isMobile` for mobile detection
+  
+  Platform-Specific Code:
+  - Use conditional imports when necessary
+  - Test platform-specific features on target platforms
+  - Provide fallbacks for unsupported platforms
+  - Use `if (kIsWeb)` for web-specific code
+  - Use `if (PlatformHelper.isDesktop)` for desktop-specific code
+  
+  Web-Specific Considerations:
+  - Test responsive design (mobile, tablet, desktop viewports)
+  - Handle browser differences (Chrome, Firefox, Edge, Safari)
+  - Use `WebWindowSizeRegistry` for window size management
+  - Test file uploads/downloads on web
+  - Verify Supabase real-time works on web
+  - Test PDF generation and printing on web
+  
+  Desktop-Specific Considerations:
+  - Use `window_size` package for window management
+  - Set appropriate window min/max sizes
+  - Handle window resizing gracefully
+  - Test file system access (file picker, save dialogs)
+  - Verify desktop shortcuts and menus work
+  
+  Mobile-Specific Considerations:
+  - Handle screen orientation (portrait/landscape)
+  - Test touch interactions
+  - Verify responsive layouts on small screens
+  - Test image picker functionality
+  - Handle keyboard appearance/disappearance
+  
+  Responsive Design:
+  - Use `MediaQuery` for responsive layouts
+  - Test on different screen sizes
+  - Use `LayoutBuilder` for adaptive layouts
+  - Ensure UI works on small screens (mobile) and large screens (desktop)
+  - Test landscape and portrait orientations
+  
+  Platform-Specific Features:
+  - **File System**: Use `file_selector` package for desktop, `image_picker` for mobile
+  - **Window Management**: Use `window_size` for desktop only
+  - **Printing**: Use `printing` package (works on all platforms)
+  - **URL Launching**: Use `url_launcher` (works on all platforms)
+  
+  Testing Requirements:
+  - Test on all target platforms before releasing
+  - Test responsive design on web
+  - Test window resizing on desktop
+  - Test touch interactions on mobile
+  - Verify platform-specific features work correctly
+  
+  When implementing features:
+  1. Consider all target platforms
+  2. Use `PlatformHelper` for platform detection
+  3. Test on web, desktop, and mobile if applicable
+  4. Handle platform differences gracefully
+  5. Provide fallbacks for unsupported features
+  6. Test responsive design on web
+---

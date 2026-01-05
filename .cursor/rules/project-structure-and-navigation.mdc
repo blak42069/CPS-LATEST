@@ -1,0 +1,71 @@
+---
+alwaysApply: true
+ruleName: project-structure-and-navigation
+description: |
+  CRITICAL: Maintain consistent project structure and navigation patterns.
+  Always reference navigation documentation before making navigation changes.
+  
+  Navigation Documentation:
+  - ALWAYS reference `MASTER_NAVIGATION_REFERENCE.md` before making navigation changes
+  - Review `NAVIGATION_SUMMARY.md` for navigation flow understanding
+  - Check `NAVIGATION_FLOW_MAP.md` for detailed navigation maps
+  - Never delete screens marked as "REQUIRED - DO NOT DELETE"
+  
+  Screen Protection:
+  - **DO NOT DELETE** these critical screens:
+    - `modern_login_screen_new.dart` - Entry/login screen (REQUIRED)
+    - `home_screen.dart` - Main hub with action cards (REQUIRED)
+    - `chat_contacts_screen.dart` - Chat contacts list (REQUIRED for chat feature)
+    - `chat_detail_screen.dart` - 1:1 chat conversation view (REQUIRED for chat feature)
+  - Always check `MASTER_NAVIGATION_REFERENCE.md` before deleting any screen
+  - Verify screen is not referenced elsewhere before deletion
+  
+  Project Structure:
+  - **lib/models/**: Data models and DTOs
+  - **lib/screens/**: All screen widgets (51 screens total, including chat_contacts_screen.dart and chat_detail_screen.dart)
+  - **lib/services/**: Business logic and API services
+  - **lib/widgets/**: Reusable UI components
+  - **lib/utils/**: Utility functions and helpers
+  - **lib/providers/**: State management (Provider pattern)
+  - **test/**: Test files and test documentation
+  
+  Navigation Patterns:
+  - Use `BaseScaffold` or `GlobalBaseScaffold` for consistent layouts
+  - **GlobalBaseScaffold** uses `ExpressiveNavigationRail` (M3 Expressive, always visible, expandable/collapsible)
+    - Navigation Rail is always visible (no drawer button needed)
+    - Expandable (280px) / Collapsible (80px) with toggle button
+    - User profile section at top with company logo, avatar, name, and role badge
+    - All navigation items in same order as original drawer
+    - Includes Chat navigation item (new)
+    - Permission-based items shown conditionally
+    - Logout button at bottom
+  - **BaseScaffold** uses `AppDrawer` (traditional drawer that opens/closes)
+    - Accessible via drawer button in app bar
+    - Same navigation items as Navigation Rail
+  - Navigation items order: Home, Global Search, Clients, Reports & Analytics, Chat, Admin Panel, Categories, Profile, User Preferences, Settings, Appearance, System Administration, Custom Roles, System Settings, System Logs, Document Numbers, Document Templates, Notification Templates, Integration Settings, Import Clients, Add New User, Scheduled Reports, Custom Reports, About
+  - Use `Navigator.push()` for screen navigation
+  - Pass data via constructor parameters, not global state
+  - Use named routes only if explicitly defined in the app
+  
+  Screen Naming Conventions:
+  - Use descriptive names: `improved_create_quote_screen.dart`
+  - Follow existing patterns: `*_screen.dart` for screens
+  - Use `*_detail_screen.dart` for detail views
+  - Use `*_management_screen.dart` for management screens
+  
+  Widget Organization:
+  - Extract reusable widgets into `lib/widgets/`
+  - Keep screen files focused on layout and navigation
+  - Move business logic to services
+  - Use providers for shared state
+  
+  When making navigation changes:
+  1. Read `MASTER_NAVIGATION_REFERENCE.md` first
+  2. Verify screen is not marked as "REQUIRED - DO NOT DELETE"
+  3. Check all references to the screen before deletion
+  4. Update navigation documentation if needed
+  5. Test navigation flow after changes
+  6. If using `GlobalBaseScaffold`: Update `ExpressiveNavigationRail` widget
+  7. If using `BaseScaffold`: Update `AppDrawer` widget
+  8. Maintain same icon order and colors when adding new navigation items
+---

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta name="description" content="CPS Smart Central Application">
+  <meta name="theme-color" content="#EF6C00">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="cps_quote_invoice">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>CPS Smart Central</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    body {
+      background-color: #303030;
+      margin: 0;
+      padding: 0;
+      inset: 0;
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #loading {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      gap: 20px;
+    }
+    .logo-image {
+      width: 375px;
+      height: auto;
+      margin-bottom: 10px;
+      animation: breathe 2s ease-in-out infinite;
+    }
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 4px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #EF6C00;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    .loading-text {
+      font-size: 18px;
+      font-weight: 500;
+      margin-top: 10px;
+      animation: breathe 2s ease-in-out infinite;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes breathe {
+      0%, 100% { 
+        transform: scale(1);
+        opacity: 0.7;
+      }
+      50% { 
+        transform: scale(1.2);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="loading" role="status" aria-live="polite" aria-label="Loading application">
+    <img src="assets/images/test2__1_-removebg.png" alt="CPS Smart Central" class="logo-image">
+    <div class="spinner" aria-hidden="true"></div>
+  </div>
+
+  <!-- This script installs service_worker.js to provide PWA functionality to
+       application. For more information, see:
+       https://developers.google.com/web/fundamentals/primers/service-workers -->
+  <script>
+    // Load main.dart.js
+    var scriptTag = document.createElement('script');
+    scriptTag.src = 'main.dart.js';
+    scriptTag.type = 'application/javascript';
+    document.body.append(scriptTag);
+
+    // Update loading status
+    var loading = document.querySelector('#loading');
+    function updateStatus(message) {
+      if (loading && loading.querySelector) {
+        var loadingText = loading.querySelector('.loading-text');
+        if (loadingText) {
+          loadingText.textContent = message;
+        }
+      }
+    }
+
+    // Remove loading indicator once app is ready
+    window.onFlutterReady = function() {
+      updateStatus('Starting application...');
+      if (loading) {
+        setTimeout(function() {
+          loading.remove();
+        }, 500);
+      }
+    };
+
+    // Handle service worker registration
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        var serviceWorkerUrl = 'flutter_service_worker.js?v={{flutter_service_worker_version}}';
+        navigator.serviceWorker.register(serviceWorkerUrl)
+          .then((reg) => {
+            function waitForActivation(serviceWorker) {
+              serviceWorker.addEventListener('statechange', () => {
+                if (serviceWorker.state == 'activated') {
+                  console.log('Installed new service worker.');
+                }
+              });
+            }
+            if (!reg.active && (reg.installing || reg.waiting)) {
+              waitForActivation(reg.installing || reg.waiting);
+            } else if (!reg.active.scriptURL.endsWith('{{flutter_service_worker_version}}')) {
+              console.log('New service worker available.');
+              reg.update();
+              waitForActivation(reg.installing);
+            } else {
+              console.log('Loading app from service worker.');
+            }
+          });
+      });
+    }
+  </script>
+</body>
+</html>

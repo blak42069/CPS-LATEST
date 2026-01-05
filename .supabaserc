@@ -1,0 +1,15 @@
+{
+  "projectId": "aseadzelqcuqtyywtevw",
+  "apiUrl": "https://aseadzelqcuqtyywtevw.supabase.co",
+  "graphqlUrl": "https://aseadzelqcuqtyywtevw.supabase.co/graphql/v1",
+  "internalApiUrl": "http://localhost:54321",
+  "realtime": {
+    "enabled": true,
+    "maxConnections": 100,
+    "maxSlots": 10
+  },
+  "auth": {
+    "enabled": true
+  }
+}
+

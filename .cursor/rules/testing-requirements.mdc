@@ -1,0 +1,66 @@
+---
+alwaysApply: true
+ruleName: testing-requirements
+description: |
+  CRITICAL: Maintain comprehensive test coverage and always use Dart MCP testing tools.
+  Testing is essential for maintaining code quality and preventing regressions.
+  
+  Testing Tools:
+  - ALWAYS use Dart MCP `run_tests` tool instead of running `flutter test` manually
+  - Use Dart MCP `analyze_files` tool to check for errors before testing
+  - Use Dart MCP `dart_format` tool to format code before testing
+  - Use Dart MCP `dart_fix` tool to apply automated fixes
+  
+  Test Coverage Requirements:
+  - Maintain test coverage above 70% for critical business logic
+  - Write tests for all new features
+  - Update tests when modifying existing features
+  - Test both success and failure scenarios
+  - Test edge cases and boundary conditions
+  
+  Test Types:
+  1. **Unit Tests**: Test individual functions, services, and utilities
+     - Location: `test/` directory
+     - Use `test()` function from `package:flutter_test`
+     - Mock external dependencies (Supabase, network calls)
+  
+  2. **Widget Tests**: Test UI components in isolation
+     - Test widget rendering and user interactions
+     - Use `WidgetTester` for widget testing
+     - Test widget state changes
+  
+  3. **Integration Tests**: Test complete user flows
+     - Test critical paths (login, quote creation, etc.)
+     - Test navigation between screens
+     - Test real-time synchronization
+  
+  Test Execution:
+  - Run tests using Dart MCP `run_tests` tool before committing
+  - Run all tests after major changes
+  - Fix failing tests immediately
+  - Don't skip or disable tests without good reason
+  
+  Test Organization:
+  - Follow existing test file naming: `*_test.dart`
+  - Group related tests together
+  - Use descriptive test names: `test('should create quote with valid data')`
+  - Use `setUp()` and `tearDown()` for test initialization
+  
+  Test Data:
+  - Use test fixtures for consistent test data
+  - Clean up test data after tests
+  - Use mocks for external services (Supabase)
+  - Create test users with appropriate permissions
+  
+  Reference Documents:
+  - `test/PHASE_11_TEST_CHECKLIST.md` - Comprehensive test checklist
+  - `test/TESTING_GUIDE.md` - Testing guide and procedures
+  - `test/PHASE_11_PROGRESS.md` - Test progress tracking
+  
+  When adding new features:
+  1. Write tests first (TDD approach) or immediately after implementation
+  2. Run tests using Dart MCP `run_tests` tool
+  3. Ensure all tests pass
+  4. Update test checklist if needed
+  5. Document test scenarios
+---

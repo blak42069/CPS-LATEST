@@ -1,0 +1,54 @@
+---
+alwaysApply: true
+ruleName: environment-variables-and-config
+description: |
+  CRITICAL: Properly manage environment variables and configuration using Supabase MCP.
+  Never hardcode configuration values or commit sensitive data.
+  
+  Environment Variables Management:
+  - ALWAYS use Supabase MCP tools for setting environment variables/secrets
+  - Use `mcp_supabase_get_anon_key` to retrieve keys when needed
+  - Use `mcp_supabase_get_project_url` to get project URL
+  - NEVER commit `.env` files to version control (already in .gitignore)
+  - Use `flutter_dotenv` package to load environment variables in Flutter
+  
+  Configuration Files:
+  - **`.env`**: Local environment variables (not committed)
+  - **`lib/utils/supabase_config.dart`**: Fallback configuration values
+  - **`supabase/config.toml`**: Supabase local configuration
+  
+  Required Environment Variables:
+  - `SUPABASE_URL`: Supabase project URL
+  - `SUPABASE_ANON_KEY`: Supabase anonymous key
+  - `SUPABASE_SERVICE_ROLE_KEY`: Service role key (backend only)
+  - `HMAC_SECRET`: For secure edge function calls
+  - `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`: Email configuration
+  - `FROM_EMAIL`, `FROM_NAME`: Email sender configuration
+  - `CRON_SECRET`: For cron job authentication
+  
+  Configuration Loading:
+  - Use `dotenv.load(fileName: ".env")` in `main.dart`
+  - Provide fallback values in `supabase_config.dart` if `.env` is missing
+  - Use `kDebugMode` to log configuration loading status
+  - Never crash the app if `.env` is missing (use fallbacks)
+  
+  Supabase Configuration:
+  - Use `SupabaseConfig` class for accessing configuration
+  - Use `SupabaseConfig.hmacSecret` for HMAC secret
+  - Use `SupabaseConfig.supabaseUrl` for project URL
+  - Use `SupabaseConfig.supabaseAnonKey` for anonymous key
+  
+  Edge Function Secrets:
+  - Always set secrets via Supabase MCP (not manually in dashboard)
+  - Use `mcp_supabase_*` tools for all secret management
+  - Document required secrets in code comments
+  - Never log secrets in debug output
+  
+  When working with configuration:
+  1. Use Supabase MCP tools for all secret/environment variable operations
+  2. Never hardcode configuration values
+  3. Always provide fallback values
+  4. Document required environment variables
+  5. Test with missing `.env` file to ensure fallbacks work
+  6. Use `kDebugMode` for debug-only configuration logging
+---

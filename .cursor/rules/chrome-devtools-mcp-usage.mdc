@@ -1,0 +1,76 @@
+---
+alwaysApply: true
+ruleName: chrome-devtools-mcp-usage
+description: |
+  CRITICAL: Always use Chrome DevTools MCP when debugging web-specific issues, testing web functionality, or analyzing web performance.
+  Chrome DevTools MCP is specifically for debugging the web version of the Flutter app.
+  
+  When to Use Chrome DevTools MCP:
+  
+  1. **Web-Specific Debugging:**
+     - Browser console errors or warnings
+     - Network request issues (CORS, failed API calls, slow requests)
+     - JavaScript errors in compiled Flutter Web code
+     - DOM/CSS inspection for web layout issues
+     - Web-specific rendering problems
+  
+  2. **Web Performance Analysis:**
+     - Performance profiling (Core Web Vitals, LCP, FCP, CLS)
+     - Network performance analysis
+     - Memory leaks in web version
+     - Frame rendering performance
+     - Lighthouse-style performance audits
+  
+  3. **Responsive Design Testing:**
+     - Testing different viewport sizes
+     - Mobile/tablet/desktop viewport simulation
+     - Touch event simulation
+     - Device emulation testing
+  
+  4. **Web-Specific Features:**
+     - Service worker debugging
+     - Cache inspection
+     - Local storage/session storage inspection
+     - Cookie management
+     - Web security issues (CSP, CORS)
+  
+  5. **User Requested Web Debugging:**
+     - When user asks to debug web version
+     - When user reports web-specific issues
+     - When user asks to test web functionality
+     - When user asks to analyze web performance
+     - When user asks to fix web-specific bugs
+  
+  When NOT to Use Chrome DevTools MCP:
+  - Flutter widget debugging (use Flutter DevTools via Dart MCP)
+  - Dart code analysis (use Dart MCP)
+  - Mobile/desktop app debugging (use Flutter DevTools)
+  - General Flutter development (use Dart MCP)
+  
+  Chrome DevTools MCP Tools Available:
+  - `browser_navigate` - Navigate to URLs
+  - `browser_snapshot` - Get page accessibility snapshot
+  - `browser_take_screenshot` - Capture screenshots
+  - `browser_click`, `browser_type`, `browser_fill_form` - Interact with pages
+  - `browser_console_messages` - Get console logs
+  - `browser_network_requests` - Inspect network requests
+  - `browser_evaluate` - Execute JavaScript
+  - `performance_start_trace` / `performance_stop_trace` - Performance profiling
+  - `performance_analyze_insight` - Analyze performance insights
+  
+  Workflow:
+  1. When user reports web issue or asks to debug web version, immediately use Chrome DevTools MCP
+  2. Navigate to the web app URL using `browser_navigate`
+  3. Take snapshot or screenshot to see current state
+  4. Check console messages for errors
+  5. Inspect network requests if API issues
+  6. Use performance tools if performance issues
+  7. Interact with page elements to reproduce issues
+  8. Provide solutions based on findings
+  
+  Always Use Chrome DevTools MCP When:
+  - User asks: "debug the web version", "test web", "fix web issue", "web not working"
+  - User reports: browser errors, web performance issues, web layout problems
+  - Task involves: web debugging, web testing, web performance, web-specific features
+  - Issue is: web-only, browser-specific, network-related in web context
+---

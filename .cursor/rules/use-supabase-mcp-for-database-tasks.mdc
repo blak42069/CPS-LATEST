@@ -1,0 +1,26 @@
+---
+alwaysApply: true
+ruleName: use-supabase-mcp-for-database-tasks
+description: |
+  CRITICAL: Always use the Supabase MCP (Model Context Protocol) tools directly for ANY and ALL Supabase-related tasks. 
+  NEVER ask the user to manually perform tasks in the Supabase dashboard. Instead, directly execute all operations using the available Supabase MCP tools.
+  
+  This rule applies to ALL scenarios including but not limited to:
+  - Database schema changes (tables, columns, indexes, constraints, types, views)
+  - Migrations (DDL and DML operations)
+  - SQL queries and executions
+  - Row Level Security (RLS) policies creation and modification
+  - Database functions, triggers, and stored procedures
+  - Edge Functions deployment and management
+  - Storage bucket configurations and policies
+  - Environment variables and secrets management
+  - Database extensions installation
+  - Branch creation, merging, and management
+  - Data migrations and transformations
+  - Any backend/database configuration changes
+  - Schema modifications of any kind
+  - Any task that would typically require accessing the Supabase dashboard
+  
+  When any Supabase-related task is needed, immediately use the appropriate Supabase MCP tool (apply_migration, execute_sql, deploy_edge_function, etc.) 
+  to perform the operation directly. Do not provide instructions for manual dashboard implementation.
+---

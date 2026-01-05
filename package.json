@@ -1,0 +1,24 @@
+{
+  "name": "cps-quote-app",
+  "version": "1.0.0",
+  "description": "CPS Quote App - Supabase Cloud Database",
+  "type": "module",
+  "scripts": {
+    "supabase:init": "supabase init",
+    "supabase:start": "supabase start",
+    "supabase:stop": "supabase stop",
+    "supabase:push": "supabase db push --password \"BuRG3rJ3@n1995@#\"",
+    "supabase:pull": "supabase db pull --password \"BuRG3rJ3@n1995@#\"",
+    "supabase:diff": "supabase db diff --password \"BuRG3rJ3@n1995@#\"",
+    "supabase:link": "supabase link --project-ref aseadzelqcuqtyywtevw --password \"BuRG3rJ3@n1995@#\"",
+    "supabase:status": "supabase migration list --password \"BuRG3rJ3@n1995@#\"",
+    "supabase:setup": "powershell -ExecutionPolicy Bypass -File ./setup-supabase-cli.ps1",
+    "supabase:manage": "powershell -ExecutionPolicy Bypass -File ./supabase-manage.ps1",
+    "supabase:test": "node scripts/supabase-helper.js test"
+  },
+  "devDependencies": {
+    "@postgrestools/postgrestools": "^0.17.2",
+    "@supabase/supabase-js": "^2.39.0",
+    "supabase": "^2.54.11"
+  }
+}

@@ -1,0 +1,78 @@
+---
+alwaysApply: true
+ruleName: edge-functions-and-backend-services
+description: |
+  CRITICAL: Always use Supabase MCP tools for Edge Function deployment and management.
+  Test Edge Functions locally before deployment and use environment variables for configuration.
+  
+  Edge Function Deployment:
+  - ALWAYS use Supabase MCP `deploy_edge_function` tool for deployments
+  - NEVER ask user to deploy manually via Supabase dashboard
+  - Test Edge Functions locally before deployment
+  - Use TypeScript/Deno for Edge Functions (as per Supabase standards)
+  
+  Edge Function Structure:
+  - Location: `supabase/functions/[function-name]/index.ts`
+  - Entry point: `index.ts` (required)
+  - Use Deno runtime: `import "jsr:@supabase/functions-js/edge-runtime.d.ts"`
+  - Return proper HTTP responses with correct headers
+  
+  Edge Function Best Practices:
+  1. **Error Handling**: Always handle errors gracefully
+  2. **Input Validation**: Validate all inputs
+  3. **Authentication**: Verify HMAC secret for secure functions
+  4. **Response Format**: Return consistent JSON responses
+  5. **Logging**: Use `console.log()` for debugging (viewable in Supabase logs)
+  6. **Environment Variables**: Use Supabase secrets, not hardcoded values
+  
+  Environment Variables for Edge Functions:
+  - Set via Supabase MCP (not manually)
+  - Access via `Deno.env.get('VARIABLE_NAME')`
+  - Required variables: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `HMAC_SECRET`
+  - Email variables: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `FROM_EMAIL`, `FROM_NAME`
+  
+  Edge Function Deployment Process:
+  1. Write/update Edge Function code in `supabase/functions/[name]/index.ts`
+  2. Test locally if possible (using Supabase CLI)
+  3. Use `deploy_edge_function` MCP tool to deploy
+  4. Verify deployment using `list_edge_functions` tool
+  5. Test deployed function
+  6. Check logs using `get_logs` tool if issues occur
+  
+  Existing Edge Functions (17 total):
+  - `execute-scheduled-reports`: Run scheduled reports
+  - `generate-pdf-report`: Generate PDF reports
+  - `generate-excel-report`: Generate Excel/CSV reports
+  - `webhook-handler`: Handle webhooks
+  - `data-cleanup`: Automated data cleanup
+  - `backup-database`: Database backups
+  - `process-bulk-operations`: Bulk operations processing
+  - `notification-dispatcher`: Multi-channel notifications
+  - `integration-webhook-forwarder`: Forward webhooks to external systems
+  - `send-email`: Send emails with attachments
+  - `system-broadcast`: System-wide broadcasts via Realtime
+  - `secure-broadcast`: Secure broadcasts with HMAC authentication
+  - `broadcast-dashboard-metrics`: Broadcast dashboard metrics updates
+  - `request-access-submit`: Handle user access requests
+  - `update-user-permissions`: Update user permissions
+  - `inventory-mutate`: Inventory mutations and updates
+  - `workflow-notifier`: Workflow notification system
+  - `send-message`: 1:1 chat message delivery via Realtime
+  
+  Cron Jobs:
+  - Cron jobs call Edge Functions via `call_edge_function_via_cron` helper
+  - Active cron jobs:
+    - `execute-scheduled-reports`: Every 15 minutes
+    - `data-cleanup`: Daily at 2 AM
+    - `backup-database`: Daily at 3 AM
+  - Use Supabase MCP to manage cron jobs if needed
+  
+  When working with Edge Functions:
+  1. Use Supabase MCP `deploy_edge_function` tool for all deployments
+  2. Test functions locally before deployment
+  3. Use environment variables for configuration
+  4. Handle errors gracefully
+  5. Return proper HTTP responses
+  6. Check logs using `get_logs` tool for debugging
+  7. Verify deployment using `list_edge_functions` tool
+---

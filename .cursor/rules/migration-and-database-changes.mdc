@@ -1,0 +1,64 @@
+---
+alwaysApply: true
+ruleName: migration-and-database-changes
+description: |
+  CRITICAL: Always use Supabase MCP migrations for all database schema changes.
+  Never use raw SQL execution for DDL operations. Always test migrations before production.
+  
+  Migration Guidelines:
+  - ALWAYS use Supabase MCP `apply_migration` tool for schema changes (DDL)
+  - NEVER use `execute_sql` for DDL operations (CREATE, ALTER, DROP, etc.)
+  - Use `execute_sql` ONLY for data queries (SELECT, INSERT, UPDATE, DELETE) that don't change schema
+  - Always test migrations on a development branch before applying to production
+  - Create descriptive migration names: `add_user_permissions_table`, `update_quotes_add_versioning`
+  
+  Migration Best Practices:
+  1. **Plan the Migration**: Document what changes are needed and why
+  2. **Create Migration File**: Use descriptive snake_case naming
+  3. **Test on Branch**: Use Supabase branch feature to test migrations
+  4. **Review SQL**: Ensure SQL is correct and safe
+  5. **Apply Migration**: Use `apply_migration` tool
+  6. **Verify Changes**: Check tables, columns, constraints after migration
+  7. **Document**: Update documentation if schema changes affect app logic
+  
+  Migration Naming Convention:
+  - Use descriptive names: `add_quote_versioning_support`
+  - Include date prefix if needed: `20250108_add_notification_templates`
+  - Use snake_case: `update_user_table_add_email_verification`
+  
+  Safe Migration Practices:
+  - Always backup database before major migrations
+  - Test migrations with sample data
+  - Ensure migrations are reversible (or document rollback plan)
+  - Add migrations incrementally (don't combine multiple major changes)
+  - Verify foreign key constraints are maintained
+  - Check RLS policies after schema changes
+  
+  Data Migrations:
+  - Use `execute_sql` for data transformations (UPDATE, INSERT, DELETE)
+  - Test data migrations on copies of production data
+  - Verify data integrity after migrations
+  - Use transactions for data migrations when possible
+  
+  Schema Changes:
+  - Adding tables: Use `CREATE TABLE` in migration
+  - Adding columns: Use `ALTER TABLE ADD COLUMN` (with defaults if needed)
+  - Modifying columns: Use `ALTER TABLE ALTER COLUMN`
+  - Dropping columns: Verify no dependencies first, then `ALTER TABLE DROP COLUMN`
+  - Adding indexes: Use `CREATE INDEX` for performance
+  - Adding constraints: Use `ALTER TABLE ADD CONSTRAINT`
+  
+  RLS Policies:
+  - After schema changes, verify RLS policies still work
+  - Update RLS policies if schema changes affect access patterns
+  - Test RLS policies with different user roles
+  
+  When making database changes:
+  1. Plan the change and document it
+  2. Create migration using `apply_migration` tool
+  3. Test on development branch
+  4. Verify changes using `list_tables` or `execute_sql`
+  5. Check RLS policies if needed
+  6. Update app code if schema changes affect models
+  7. Run tests to ensure app still works
+---

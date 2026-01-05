@@ -1,0 +1,49 @@
+---
+alwaysApply: true
+ruleName: flutter-development-best-practices
+description: |
+  CRITICAL: Always use Dart/Flutter MCP tools for all Flutter and Dart development tasks.
+  Follow Flutter best practices and conventions throughout the codebase.
+  
+  Development Guidelines:
+  - Always use Dart MCP tools for Flutter operations (testing, analysis, formatting, hot reload)
+  - Run `dart format` or use MCP `dart_format` tool before committing code
+  - Run `flutter analyze` or use MCP `analyze_files` tool to catch errors early
+  - Use `dart fix --apply` or MCP `dart_fix` tool to apply automated fixes
+  - Prefer Flutter built-in widgets over custom implementations when possible
+  - Use Provider for state management (already established in the project)
+  - Follow Flutter style guide: https://flutter.dev/docs/development/ui/widgets-intro
+  - Use const constructors wherever possible for performance
+  - Prefer composition over inheritance for widgets
+  - Always handle async operations with proper error handling
+  - Use `kDebugMode` for debug-only code, not `print()` statements
+  - Use `debugPrint()` instead of `print()` for debug output
+  
+  Code Organization:
+  - Keep widgets small and focused (single responsibility)
+  - Extract reusable widgets into separate files
+  - Use meaningful variable and function names
+  - Group related functionality in services
+  - Follow the existing project structure (models, screens, services, widgets, utils)
+  
+  Performance:
+  - Use `const` widgets to avoid unnecessary rebuilds
+  - Implement proper list item builders with keys when needed
+  - Use `ListView.builder` for long lists instead of `ListView`
+  - Avoid rebuilding entire widget trees unnecessarily
+  - Use `Consumer` widgets to rebuild only necessary parts
+  
+  Testing:
+  - Always use Dart MCP `run_tests` tool for running tests
+  - Write widget tests for UI components
+  - Write unit tests for services and utilities
+  - Maintain test coverage above 70%
+  - Run tests before committing changes
+  
+  When making changes:
+  1. Use Dart MCP tools for analysis and formatting
+  2. Run tests using Dart MCP `run_tests` tool
+  3. Fix any linter errors or warnings
+  4. Ensure code follows Flutter conventions
+  5. Verify changes work on all target platforms (web, desktop, mobile)
+---

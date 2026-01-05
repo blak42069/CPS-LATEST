@@ -1,0 +1,20 @@
+{
+  "project": {
+    "id": "aseadzelqcuqtyywtevw",
+    "url": "https://aseadzelqcuqtyywtevw.supabase.co",
+    "name": "CPS Smart Central"
+  },
+  "credentials": {
+    "access_token": "sbp_d049e8b82c23ee39dc03e1bda7ec17a5e1ba31df",
+    "secret_key": "sb_secret_KDxT6a2M7PNPYeap87nS3A_ntAXUb2v",
+    "publishable_key": "sb_publishable_KQMC1NYPtDk37hZEPKjZ-Q_ILChVPrK",
+    "anon_key": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFzZWFkemVscWN1cXR5eXd0ZXZ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjI4NzkxNzcsImV4cCI6MjA3ODIzOTE3N30.e8FnIBCWq_UK8Vmdt8JEfG8_JfQ3MKNrUIQ1zAar-Cc",
+    "service_role_key": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFzZWFkemVscWN1cXR5eXd0ZXZ3Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc2Mjg3OTE3NywiZXhwIjoyMDc4MjM5MTc3fQ.28Wr6-1WepNfI5z3HtBXb--CFG0qJ1JMhYcgyPqKu4k",
+    "db_password": "BuRG3rJ3@n1995@#"
+  },
+  "cli": {
+    "project_ref": "aseadzelqcuqtyywtevw",
+    "access_token_env": "SUPABASE_ACCESS_TOKEN"
+  }
+}
+

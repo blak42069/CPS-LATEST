@@ -1,0 +1,16 @@
+# Release keystore configuration
+# Copy this file to key.properties and fill in your actual values
+# DO NOT commit key.properties to version control - it contains sensitive information
+
+# Path to your keystore file (relative to android/ directory)
+storeFile=keystore/upload-keystore.jks
+
+# Keystore password
+storePassword=your_keystore_password
+
+# Key alias name
+keyAlias=upload
+
+# Key password
+keyPassword=your_key_password
+

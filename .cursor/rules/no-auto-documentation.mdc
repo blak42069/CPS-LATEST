@@ -1,0 +1,32 @@
+---
+alwaysApply: true
+ruleName: no-auto-documentation
+description: |
+  CRITICAL: Do NOT automatically create .md documentation files unless explicitly requested by the user.
+  
+  Default behavior:
+  - Provide all information, summaries, results, and explanations directly in the chat
+  - Only create .md files when the user explicitly asks for documentation
+  - Do not create documentation files "just in case" or "for reference"
+  
+  When to create .md files:
+  - User explicitly asks: "create a document", "write a .md file", "document this", etc.
+  - User asks to "save this" or "document this for later"
+  - User explicitly requests documentation in any form
+  
+  When NOT to create .md files:
+  - After completing a task (just summarize in chat)
+  - When providing test results (just show in chat)
+  - When explaining something (just explain in chat)
+  - When providing summaries or status updates (just provide in chat)
+  - "For reference" or "for future use" - only if user asks
+  
+  Examples:
+  - ✅ User says "create a summary document" → Create .md file
+  - ✅ User says "document this process" → Create .md file
+  - ❌ Task completed → Just summarize in chat, NO .md file
+  - ❌ Test results → Just show in chat, NO .md file
+  - ❌ Status update → Just provide in chat, NO .md file
+  
+  The default is to communicate everything in chat. Documentation files are only created on explicit request.
+---
